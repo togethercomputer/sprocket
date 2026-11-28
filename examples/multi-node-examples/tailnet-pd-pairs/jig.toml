@@ -1,0 +1,27 @@
+name = "tailnet-pd-pairs"
+
+[image]
+dockerfile_path = "Dockerfile"
+
+[deploy]
+gpu_type = "b200-192gb"
+gpu_count = 1            # per pod; each pod holds the whole model
+cpu = 16
+memory = 64
+storage = 40
+port = 30000             # SMG, on every pod
+health_check_path = "/readiness"
+termination_grace_period_seconds = 300  # SMG drains, then the engine, each for up to 40% of this
+min_replicas = 2         # one pair; more pods form more pairs within each cluster, and an odd one serves alone
+max_replicas = 2
+# regions = ["..."]      # regions with InfiniBand clusters; pods on a RoCE cluster serve alone
+
+[deploy.environment_variables]
+PAIR_WAIT = "120"        # seconds an unpaired pod waits for a partner before serving alone
+# TS_AUTHKEY comes from a secret: together beta jig secrets set TS_AUTHKEY <reusable, ephemeral, tagged key>
+
+# The platform preloads the weights onto each node, so no pod reads them from Hugging Face.
+[[deploy.model_mounts]]
+# Qwen 2 1.5B Instruct, a public model, pinned to one revision. Put your model's ID here.
+model = "ml_ChEdtxyiMg9UuxmqMY3po@rv_ChEdur9E9N1VHZk2niJBg"
+mount_path = "/models"

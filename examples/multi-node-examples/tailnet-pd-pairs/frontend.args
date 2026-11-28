@@ -1,0 +1,2 @@
+# Extra SMG flags (smg launch --help). The launcher sets the host, ports and workers.
+--log-level warn

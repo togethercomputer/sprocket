@@ -1,0 +1,8 @@
+# Private engine command and flags, baked into the image, so the platform never records them. The launcher appends
+# --disaggregation-mode, --disaggregation-bootstrap-port, --host and --port. --enable-metrics serves the metrics
+# autoscaling reads.
+python3 -m sglang.launch_server
+  --model-path /models
+  --tp-size 1
+  --disaggregation-transfer-backend mooncake
+  --enable-metrics

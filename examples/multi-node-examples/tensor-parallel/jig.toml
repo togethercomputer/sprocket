@@ -1,0 +1,25 @@
+name = "tensor-parallel"
+
+[image]
+dockerfile_path = "Dockerfile"
+
+[deploy]
+gpu_type = "b200-192gb"
+gpu_count = 1            # per pod
+cpu = 16                 # per pod
+memory = 64              # per pod
+storage = 40
+port = 30000             # rank 0 serves the API; every rank answers the readiness probe
+health_check_path = "/health"  # up once the rank has loaded, down while rank 0 drains
+termination_grace_period_seconds = 300  # rank 0 finishes in-flight requests within this when the replica stops
+min_replicas = 1         # whole replicas (2 pods each)
+max_replicas = 1
+
+[deploy.experimental]
+replica_size = 2         # pods per replica, equal to --nnodes in engine.args; fixed after create
+
+# The platform preloads the weights onto each node, so no pod reads them from Hugging Face.
+[[deploy.model_mounts]]
+# Qwen 2 1.5B Instruct, a public model, pinned to one revision. Put your model's ID here.
+model = "ml_ChEdtxyiMg9UuxmqMY3po@rv_ChEdur9E9N1VHZk2niJBg"
+mount_path = "/models"

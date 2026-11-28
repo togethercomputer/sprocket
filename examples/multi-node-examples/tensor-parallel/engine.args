@@ -1,0 +1,7 @@
+# Private engine command and flags, baked into the image, so the platform never records them. The launcher appends
+# --node-rank, --dist-init-addr, --host and --port. --nnodes must equal replica_size in jig.toml; tensor
+# parallelism spans every pod's GPUs.
+python3 -m sglang.launch_server
+  --model-path /models
+  --nnodes 2
+  --tp-size 2

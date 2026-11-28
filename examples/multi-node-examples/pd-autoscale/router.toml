@@ -1,0 +1,21 @@
+# Deploy first: together beta jig deploy --config router.toml. Prefill and decode register with it.
+name = "pd-router"
+
+[image]
+dockerfile_path = "Dockerfile"
+
+[deploy]
+gpu_type = "none"
+gpu_count = 0
+cpu = 4
+memory = 8
+storage = 10             # GB; the default 100 is more than some clusters' nodes have
+port = 30000
+health_check_path = "/health"  # not /readiness: pods register through the router's Service, which needs it Ready
+placement_group = "pd"           # same cluster as prefill and decode; see the README
+min_replicas = 1
+max_replicas = 1
+
+[deploy.environment_variables]
+PD_ROLE = "router"
+# ROUTER_KEY comes from a secret: together beta jig secrets set ROUTER_KEY <random> (on all three deployments)

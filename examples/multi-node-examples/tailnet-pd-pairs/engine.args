@@ -1,0 +1,6 @@
+# Private engine command and flags, baked into the image, so the platform never records them. The launcher appends
+# --host, --port, and in a pair --disaggregation-mode and --disaggregation-bootstrap-port.
+python3 -m sglang.launch_server
+  --model-path /models
+  --tp-size 1
+  --disaggregation-transfer-backend mooncake
