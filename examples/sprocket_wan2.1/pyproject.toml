@@ -39,3 +39,6 @@ memory = 32
 port = 8000
 min_replicas = 1
 max_replicas = 1
+
+[tool.jig.deploy.environment_variables]
+WORLD_SIZE = "2"
